@@ -28,7 +28,7 @@ typedef enum {
     MENU_EXIT = 2
 } MenuChoice;
 
-// 
+// alle mine prototyper
 void showMenu();
 MenuChoice getMenuChoice();
 void playGame();
@@ -41,8 +41,10 @@ const char* getShapeEmoji(Shape shape);
 const char* getShapeName(Shape shape);
 
 int main() {
+    //bruger seed til random tid
     srand(time(NULL));
     
+    //kører løkken til der breakes ved en vinder fundet
     while (1) {
         showMenu();
         MenuChoice choice = getMenuChoice();
@@ -62,6 +64,7 @@ int main() {
 }
 
 void showMenu() {
+    //printer den menu der vises
     printf("Welcome to 🪨  🦎  🖖  ✂️  🗒️ !\n");
     printf("(s) Single player\n");
     printf("(e) Exit\n");
@@ -70,9 +73,10 @@ void showMenu() {
 
 MenuChoice getMenuChoice() {
     char choice;
+    //får input fra standard terminal
     scanf(" %c", &choice);
     
-    // tjekker for input i menu
+    // når inputtet ikke er newline
     while (getchar() != '\n');
     
     if (choice == 's' || choice == 'S') {
@@ -87,14 +91,19 @@ MenuChoice getMenuChoice() {
 void playGame() {
     printf("Starting game 🎉\n\n");
     
+    //starter uden point
     int playerScore = 0;
     int agentScore = 0;
     
+    //indtil nogen har vundet
     while (playerScore < WINNING_SCORE && agentScore < WINNING_SCORE) {
+        //kald funktion for at få spiller shape
         Shape playerShape = getPlayerShape();
         if (playerShape == -1) continue; // så er der indtastet invalid input og de skal prøve igen
         
+        //få agentshape
         Shape agentShape = getAgentShape();
+        //definerer vinder af spil til winner enum
         GameResult winner = determineWinner(playerShape, agentShape);
         
         // updater score
@@ -104,6 +113,7 @@ void playGame() {
             agentScore++;
         }
         
+        //printer resultat
         printResult(playerShape, agentShape, winner, playerScore, agentScore);
         printf("\n");
     }
@@ -117,9 +127,11 @@ void playGame() {
 }
 
 Shape getPlayerShape() {
+    //printer valg
     printShapes();
     
     int shape;
+    //ændrer hvad der står på lokation af shape
     int result = scanf("%d", &shape);
     
     // sletter input buffer
@@ -129,11 +141,12 @@ Shape getPlayerShape() {
         printf("❌ Shape key %d does not exist. Try again.\n\n", shape);
         return -1;
     }
-    
+    //returnerer valgte shape ud fra enum shape
     return (Shape)shape;
 }
 
 Shape getAgentShape() {
+    //får random valg
     return (Shape)(rand() % 5);
 }
 
@@ -141,7 +154,7 @@ GameResult determineWinner(Shape playerShape, Shape agentShape) {
     if (playerShape == agentShape) {
         return TIE;
     }
-    // spillerens vinder conditions
+    // spillerens vinder conditions ud fra cirkel med vindere
     if (agentShape-playerShape==-4||agentShape-playerShape==-2||agentShape-playerShape==1||agentShape-playerShape==3) {
         return PLAYER_WINS;
     } else {
@@ -155,6 +168,7 @@ void printShapes() {
 }
 
 void printResult(Shape playerShape, Shape agentShape, GameResult winner, int playerScore, int agentScore) {
+    //Printer resultater og agentvalg samt hvem vandt runden
     printf("Agent: %d\n", agentShape);
 
     printf("Player chose: %s %s\n", getShapeName(playerShape), getShapeEmoji(playerShape));
@@ -172,6 +186,7 @@ void printResult(Shape playerShape, Shape agentShape, GameResult winner, int pla
 }
 
 const char* getShapeEmoji(Shape shape) {
+    //bruger switch statement til at få emoji
     switch (shape) {
         case ROCK: return "🪨";
         case LIZARD: return "🦎";
@@ -183,6 +198,7 @@ const char* getShapeEmoji(Shape shape) {
 }
 
 const char* getShapeName(Shape shape) {
+    //bruger switch statement til at få navn
     switch (shape) {
         case ROCK: return "Rock";
         case LIZARD: return "Lizard";
